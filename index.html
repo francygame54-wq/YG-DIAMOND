@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><script>try{if(localStorage.theme==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>YG DIAMOND</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 80'><polygon fill='%23ff2d3d' stroke='%23ffb347' stroke-width='3' points='12,12 32,12 48,36 64,12 84,12 56,46 56,70 40,70 40,46'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
 <style>
 :root{--bg:#f4fbf7;--card:#fff;--line:#d5ebdf;--b:#22b573;--b2:#139a5e;--t:#0f2a1d;--m:#5b7a69;--ok:#0f9d63;--bad:#e0314b;--ln:#111;--in:#f0f9f4;--soft:#dcf5e8;--hero:#e8f8ef;--nav:#e8f8eff2;--hd:#ffffffee;--ovbg:#f4fbf7f5;--okbg:#d8f7e9;--badbg:#ffe0e5}
 :root[data-theme=dark]{--bg:#06100b;--card:#0a1812;--line:#1c3a2b;--b2:#5fd99a;--t:#e9fbf1;--m:#7a9a88;--ok:#2ee59d;--bad:#ff5d73;--ln:#e6f8ee;--in:#0a1a12;--soft:#0f3322;--hero:#0a1a12;--nav:#0a1a12f2;--hd:#06100bee;--ovbg:#06100bf5;--okbg:#0f3325;--badbg:#3a1520;color-scheme:dark}
@@ -154,12 +155,13 @@ header{box-shadow:0 8px 26px -16px #22b573aa}header::after{content:"";position:a
 <nav id="nav"></nav>
 <script>
 // ====== CONFIGURA ESTO ======
-const SUPABASE_URL="https://mrrfeshlbuwqltxvqmvi.supabase.co",SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ycmZlc2hsYnV3cWx0eHZxbXZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NDc0MTEsImV4cCI6MjExMTMyMzQxMX0.h8vRPQwpOXQKpdc962oeWjrBwDVNPnATR00lh703rAM";
+const SUPABASE_URL="https://zpmhoqoqyvptbrirbvbr.supabase.co",SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpwbWhvcW9xeXZwdGJyaXJidmJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MjA5MzQsImV4cCI6MjExMTQ5NjkzNH0.n5raXHJr_BI6uQu2-O8LSZ6i-T1LSLhwght5qAfzI9o";
 const FN="hyper-task";
 const fnErr=async e=>{try{const b=await e.context.json();return b.error||b.message||b.msg||JSON.stringify(b)}catch(x){return e.message}};
 const WAS=["5350736220"],WA=WAS[0],ADMIN="francygame54@gmail.com";
 // ============================
 if(SUPABASE_URL.startsWith("PEGA_AQUI")){document.body.innerHTML='<div style="font:16px sans-serif;padding:30px;max-width:520px;margin:auto"><h2>Falta configurar Supabase</h2><p>Abre index.html y pega tu Project URL y tu anon public key en SUPABASE_URL y SUPABASE_KEY.</p></div>';throw new Error("Configura SUPABASE_URL y SUPABASE_KEY")}
+if(typeof supabase==="undefined"){document.getElementById("app").innerHTML='<div style="padding:30px;text-align:center"><h2>No se pudo cargar la tienda</h2><p style="opacity:.8;margin:10px 0 18px">No se descargó el componente de conexión (Supabase). Revisa tu internet e intenta de nuevo.</p><button onclick="location.reload()" style="padding:12px 20px;border:0;border-radius:12px;background:#22b573;color:#fff;font-weight:600">Reintentar</button></div>';throw new Error("supabase-js no cargó")}
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const M=LOGO(20);
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -223,7 +225,13 @@ function hl(e){closeBot();if(typeof e==="string")e=document.querySelector(e);if(
 (function(){const b=document.createElement("div");b.id="bot";b.className="bot";b.onclick=openBot;b.innerHTML=`<i class="rip"></i>${botSVG(60)}<span class="tip" id="tip">¿Necesitas ayuda?</span>`;document.body.append(b);
 const p=document.createElement("div");p.id="bp";p.className="bp";p.innerHTML=`<div class="bh">${botSVG(42)}<div><b class="rj" style="font-size:20px">YG Bot</b><small>Te enseño a usar la web</small></div><button onclick="closeBot()">${I("x",16,2.5)}</button></div><div class="bm" id="bm"></div><form class="bi" onsubmit="botAsk(this.q.value);this.q.value='';return false"><input name="q" placeholder="Escribe tu duda..." autocomplete="off"><button class="btn sm">Enviar</button></form>`;document.body.append(p);
 setTimeout(()=>document.getElementById("tip")?.classList.add("show"),2500);setTimeout(()=>document.getElementById("tip")?.classList.remove("show"),8500)})();
-async function load(){const{data:{session}}=await db.auth.getSession();me=null;
+async function load(){
+ let tm;
+ try{await Promise.race([loadInner(),new Promise((_,rj)=>tm=setTimeout(()=>rj(new Error("La conexión con la base de datos tardó demasiado")),15000))])}
+ catch(e){console.error(e);try{nav()}catch(_){}out(`<div class="card" style="text-align:center;padding:26px"><h2 class="rj">No se pudo conectar</h2><p class="m" style="margin:10px 0 6px">${esc(e&&e.message||e)}</p><p class="m" style="font-size:12px;margin-bottom:16px">Si el problema sigue, revisa que el proyecto de Supabase esté activo (no pausado) y que el SQL esté ejecutado.</p><button class="btn" onclick="location.reload()">Reintentar</button></div>`)}
+ finally{clearTimeout(tm)}
+}
+async function loadInner(){let session=null;try{const r=await db.auth.getSession();session=r.data&&r.data.session}catch(e){console.warn("sesión inválida",e);try{await db.auth.signOut()}catch(_){}}me=null;
 if(session){const{data}=await db.from("profiles").select("*").eq("id",session.user.id).single();me=data}
 await cat();
 await loadSubscriptionData();
