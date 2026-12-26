@@ -706,13 +706,7 @@ async function saveAnn(){
 }
 async function delAnn(){
  if(!confirm("¿Eliminar el anuncio?"))return;
- const{error}=await db.from("site_settings").upsert({key:"announcement",value:{enabled:false,title:"",text:"",img:"",id:Date.now()},updated_at:new Date().toISOString()},{onConflict:"key"});
- if(error)return toast("No se pudo eliminar: "+error.message);
- toast("Anuncio eliminado");admin();
-}
-(async function annSplash(){
- try{
-  const{data,error}=await db.from("site_settings").select("value").eq("key","announcement").maybeSingle();
+ const{error}=await db.from("site_settings").upsert({key:"announcement",value:{enabled:false,title:"",text:"",img:"",id:Date.now()},updated_at:new 
   const a=(!error&&data?.value)||null;
   if(!a||!a.enabled||(!a.title&&!a.text&&!a.img))return;
   const k="ann_"+(a.id||"0");
